@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <defs>
+    <linearGradient id="cover" x2=".8" y2="1">
+      <stop stop-color="#e4d9ff"/><stop offset="1" stop-color="#9b78eb"/>
+    </linearGradient>
+    <path id="ring" d="M84 58h19" stroke-width="7" stroke-linecap="round"/>
+  </defs>
+  <g fill="none" stroke="#b599f0" stroke-width="2">
+    <ellipse cx="150" cy="103" rx="119" ry="41" transform="rotate(18 150 103)" stroke-dasharray="5 6" opacity=".7"/>
+    <circle cx="64" cy="106" r="4"/><circle cx="201" cy="36" r="4"/>
+  </g>
+  <path fill="#b69afc" d="M61 129q1 13 13 14-12 1-13 14-2-13-14-14 12-1 14-14M242 50q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11"/>
+  <g transform="rotate(9 144 100)">
+    <rect x="93" y="34" width="107" height="143" rx="13" fill="#6646b1"/>
+    <rect x="94" y="36" width="102" height="136" rx="10" fill="#faf8ff"/>
+    <rect x="90" y="27" width="107" height="139" rx="12" fill="url(#cover)" stroke="#eee5ff" stroke-width="2"/>
+    <path d="M113 28v137" stroke="#8d6bcc" stroke-width="2"/>
+    <g stroke="#503d7d">
+      <use href="#ring"/><use href="#ring" y="24"/><use href="#ring" y="48"/><use href="#ring" y="72"/>
+    </g>
+    <rect x="125" y="53" width="58" height="45" rx="6" fill="#9270ca"/>
+    <rect x="125" y="50" width="58" height="45" rx="6" fill="#fcfaff"/>
+    <path d="M136 65h35m-35 13h24" stroke="#ad95e0" stroke-width="4" stroke-linecap="round"/>
+    <path d="M128 165v19l9-6 9 6v-19" fill="#ffae7f"/>
+  </g>
+  <g transform="rotate(33 201 118)">
+    <path fill="#735490" d="M193 78h24v80l-12 24-12-24Z" opacity=".4"/>
+    <path fill="#ffe5c0" d="M189 80h24v73l-12 24-12-24Z"/>
+    <path fill="#ffb051" d="M189 83h24v70h-24Z"/>
+    <path fill="#ffdd83" d="M189 83h9v70h-9Z"/>
+    <path fill="#eb8241" d="M207 83h6v70h-6Z"/>
+    <path fill="#403457" d="M196 167h10l-5 10Z"/>
+    <path d="M189 82V71q0-7 7-7h10q7 0 7 7v11" fill="#ff909c"/>
+    <path fill="#f9f6ff" d="M189 79h24v9h-24Z"/>
+  </g>
+</svg>

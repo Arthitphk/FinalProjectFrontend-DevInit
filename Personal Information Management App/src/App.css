@@ -1,0 +1,530 @@
+/* Color pairs follow the existing theme switch. */
+:root {
+  --page: #f6f8fa;
+  --surface: #fff;
+  --line: #dfe5eb;
+  --ink: #192337;
+  --secondary: #536177;
+  --mint: #00735c;
+  --violet: #7045be;
+  --peach: #b34619;
+  --danger: #bd2847;
+  --shadow: 0 8px 26px #1c365409;
+  --gutter: clamp(1rem, 5vw, 4rem);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --page: #10141e;
+  --surface: #1a202e;
+  --line: #303848;
+  --ink: #f4f6fc;
+  --secondary: #afb9ce;
+  --mint: #65e4bc;
+  --violet: #c1a5ff;
+  --peach: #ffad80;
+  --danger: #ff91a2;
+  --shadow: 0 10px 32px #05091729;
+}
+
+html:root body[class] {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+}
+
+#root {
+  --accent: var(--mint);
+  --tint: color-mix(in srgb, var(--mint) 11%, var(--surface));
+  --art: url("./assets/tasks.svg");
+}
+
+#root:has(.grid.container), #root .group:has([href="/Note"]) {
+  --accent: var(--violet);
+  --tint: color-mix(in srgb, var(--violet) 11%, var(--surface));
+  --art: url("./assets/notes.svg");
+}
+
+#root:has(.rbc-calendar), #root .group:has([href="/Calendar"]) {
+  --accent: var(--peach);
+  --tint: color-mix(in srgb, var(--peach) 11%, var(--surface));
+  --art: url("./assets/schedule.svg");
+}
+
+#root .container {
+  width: min(70rem, 100% - 2 * var(--gutter));
+  max-width: none;
+}
+
+#root h1 {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+  line-height: 1.18;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+#root :is(button, a, input):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Navigation and wordmark */
+#root nav {
+  padding: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  filter: none;
+}
+
+#root nav > div {
+  align-items: center;
+  min-height: 4.75rem;
+  position: relative;
+}
+
+#root nav > div > div:first-child, #root footer a > span {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+
+#root nav span, #root footer a > span > span {
+  color: var(--mint);
+}
+
+#root nav > div > div:first-child::before, #root footer a > span::before {
+  content: "";
+  width: 1.3em;
+  height: 1.3em;
+  margin-right: .4em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='13' height='13' rx='4' fill='%2328b894'/%3E%3Ccircle cx='24.5' cy='7.5' r='6.5' fill='%23b69afc'/%3E%3Crect x='1' y='18' width='13' height='13' rx='4' fill='%23ffab7d'/%3E%3Crect x='18' y='18' width='13' height='13' rx='4' fill='%2328b894'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+#root nav > div > ul {
+  display: flex;
+  align-items: center;
+  gap: .25rem;
+  margin-inline: auto;
+  padding-right: 6.5rem;
+}
+
+#root nav li {
+  margin: 0;
+  padding: 0;
+}
+
+#root nav a {
+  display: block;
+  padding: .65rem 1rem;
+  border-radius: .75rem;
+  color: var(--secondary);
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+#root nav a:hover, #root:has(footer) nav a[href="/Home"],
+#root:has(main) nav a[href="/Todo"],
+#root:has(.grid.container) nav a[href="/Note"],
+#root:has(.rbc-calendar) nav a[href="/Calendar"] {
+  color: var(--accent);
+  background: var(--tint);
+}
+
+#root nav ul > div {
+  position: absolute;
+  right: 0;
+  margin: 0;
+  padding-inline: .4rem;
+  background: var(--page);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+#root nav ul svg { font-size: 1.2rem; color: var(--mint); }
+#root nav ul > div > div { background: var(--mint); margin-inline: 2px; }
+
+/* Home */
+#root > div > div:has(footer) {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root nav + .container:has(.group) {
+  margin-block: clamp(3rem, 9vh, 7rem) clamp(3rem, 8vh, 6rem);
+  text-align: center;
+}
+
+#root .container:has(.group) h1::after {
+  content: "Keep your tasks, notes, and schedule in one place.";
+  display: block;
+  margin-top: 1rem;
+  color: var(--secondary);
+  letter-spacing: normal;
+  font-size: clamp(1rem, .9rem + .3vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+#root .container > .flex:has(.group) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: clamp(2rem, 6vh, 4rem);
+}
+
+#root .group {
+  --title: "To-Do List";
+  --description: "List your tasks and track what’s next.";
+  margin: 0;
+  max-width: none;
+  padding: 0;
+  border-radius: 1.4rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  transition: border-color .18s, transform .18s;
+}
+
+#root .group:has([href="/Note"]) {
+  --title: "Daily Note";
+  --description: "Jot down ideas as they come to you.";
+}
+
+#root .group:has([href="/Calendar"]) {
+  --title: "Calendar";
+  --description: "Plan your day and see upcoming events.";
+}
+
+#root .group:is(:hover, :focus-within) { border-color: var(--accent); }
+
+/* Use the existing decoration slots and omit the demo paragraphs. */
+#root .group > span, #root .group p, #root .group span svg { display: none; }
+
+#root .group > div {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  height: 100%;
+  text-align: left;
+}
+
+#root .group > div > span {
+  width: 100%;
+  height: clamp(10rem, 15vw, 13rem);
+  border-radius: 0;
+  background: var(--art) center / auto 96% no-repeat,
+    radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent) 1px, transparent 1.2px) center / 17px 17px,
+    var(--tint);
+}
+
+#root .group > div > div {
+  padding: 1.5rem clamp(1.2rem, 2vw, 1.75rem) 0;
+  color: var(--secondary);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+#root .group .space-y-6::before {
+  content: var(--title);
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: var(--ink);
+  margin-bottom: .35rem;
+}
+
+#root .group .space-y-6::after { content: var(--description); }
+#root .group > div > div:last-child { margin-top: auto; padding-bottom: 1.6rem; }
+
+#root .group button {
+  width: 100%;
+  padding: 0;
+  background: var(--accent);
+  color: var(--surface);
+  box-shadow: none;
+  font: inherit;
+  border-radius: .8rem;
+  transform: none;
+}
+
+#root .group a {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: .45rem;
+  padding: .8rem 1rem;
+}
+
+#root .group a::after {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+  margin-left: auto;
+}
+
+#root .group a::before { content: ""; position: absolute; inset: 0; }
+#root .group a svg { font-size: 1.3rem; }
+
+#root div:has(> footer) { margin-top: auto; }
+#root footer { background: none; margin: 0; }
+#root footer .container {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--secondary);
+}
+
+#root footer .container > div { display: contents; }
+#root footer img, #root footer hr { display: none; }
+#root footer a > span { font-size: 1.1rem; margin: 0; }
+#root footer ul { margin-inline: auto; }
+#root footer :is(ul, .block) { color: inherit; font-size: .85rem; margin-block: 0; }
+#root footer a { margin-block: 0; }
+
+/* Tasks and notes */
+#root main, #root .container:has(> .mt-10) {
+  margin-block: clamp(2.5rem, 8vh, 5rem) 2rem;
+}
+
+#root main .container { max-width: 46rem; margin-block: 2rem 4rem; }
+#root main form > .flex { gap: .65rem; }
+#root input[type="text"] {
+  min-width: 0;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  padding: .95rem 1rem;
+  font-size: 1rem;
+  box-shadow: var(--shadow);
+}
+
+#root input::placeholder { color: var(--secondary); }
+#root input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--tint);
+  outline: none;
+}
+
+#root button[type="submit"], #root .container > .mt-10 button {
+  border-radius: .85rem;
+  background: var(--accent);
+  color: var(--surface);
+  box-shadow: none;
+  border: none;
+  padding: .8rem 1.2rem;
+  font-weight: 650;
+  letter-spacing: normal;
+  animation: none;
+}
+
+#root button[type="submit"]:hover, #root .container > .mt-10 button:hover {
+  filter: brightness(1.08);
+}
+
+#root button[type="submit"] svg, #root .mt-10 button svg { color: inherit; }
+#root main li, #root .grid.container .w-72 {
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+  padding: .75rem 1rem;
+  margin-top: .85rem;
+}
+
+#root main li > div { min-width: 0; padding: 0; }
+#root main li > .flex { flex-shrink: 0; }
+#root main li label { margin: 0; }
+#root main li button, #root .grid.container button {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: .7rem;
+  box-shadow: none;
+  transition: background-color .15s;
+}
+
+#root main li button:last-child, #root .grid.container button {
+  --accent: var(--danger);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+}
+
+#root main li button:hover, #root .grid.container button:hover {
+  background: var(--accent);
+  color: var(--surface);
+  transform: none;
+}
+
+#root :is(main li, .grid.container) button svg { font-size: 1.15rem; }
+#root .container > .mt-10 {
+  margin-top: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+#root .mt-10 button::after { content: "New note"; margin-left: .5rem; }
+
+#root .grid.container {
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  padding-bottom: 3rem;
+}
+
+#root .grid.container > div { margin: 0; width: 100%; }
+#root .grid.container .w-72 {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 1.35rem;
+  align-items: stretch;
+  cursor: auto;
+  transform: none;
+  color: var(--accent);
+}
+
+#root .grid.container .w-72 > div {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+#root .grid.container .w-72 div > span {
+  color: var(--ink);
+  font-size: 1.05rem;
+  flex: 1;
+}
+
+#root .grid.container button { width: auto; padding-inline: .85rem; align-self: end; }
+#root .grid.container button span { margin: 0; font-size: .9rem; }
+
+#root main ul:empty::before, #root .grid.container:empty::before {
+  content: "No tasks yet. Add your first task above.";
+  display: block;
+  grid-column: 1 / -1;
+  background: var(--art) center 1.8rem / auto 8rem no-repeat;
+  padding: 11rem 1rem 2rem;
+  text-align: center;
+  color: var(--secondary);
+}
+
+#root .grid.container:empty::before { content: "No notes yet. Choose New note to start writing."; }
+
+/* Keep navigation available since the forms only have a Save button. */
+#root:has(.fixed form) nav { position: relative; z-index: 101; }
+
+#root .fixed:has(form) {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  height: auto;
+  padding-top: 4.8rem;
+  background: #070e20a8;
+  backdrop-filter: blur(5px);
+  overflow-y: auto;
+}
+
+#root .fixed > div > .relative {
+  background: var(--surface);
+  border-radius: 1.35rem;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+#root .fixed label { color: var(--ink); font-size: 1.2rem; font-weight: 650; }
+#root .fixed input[type="text"] { background: var(--page); }
+
+/* Calendar */
+#root nav + .container:has(.rbc-calendar) { margin-block: 2rem; }
+#root .rbc-calendar {
+  min-height: 35rem;
+  padding: clamp(.6rem, 2vw, 1.5rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 1.4rem;
+  font-size: .95rem;
+}
+
+#root .rbc-calendar * { border-color: var(--line); }
+#root .rbc-toolbar { margin-bottom: 1.25rem; gap: .65rem; }
+#root .rbc-toolbar-label { font-size: 1.45rem; font-weight: 700; letter-spacing: -.03em; }
+#root .rbc-toolbar button {
+  background: var(--surface);
+  color: var(--secondary);
+  box-shadow: none;
+  padding: .7rem .85rem;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+#root .rbc-toolbar button:hover, #root .rbc-today { background: var(--tint); }
+#root .rbc-toolbar button.rbc-active, #root .rbc-event {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+#root .rbc-header { padding: .65rem 0; color: var(--secondary); }
+#root .rbc-time-header-cell { flex-shrink: 0; }
+#root .rbc-time-header .rbc-header button { white-space: normal; }
+#root .rbc-date-cell { padding: .4rem; }
+#root .rbc-now, #root .rbc-show-more { color: var(--accent); }
+#root .rbc-off-range { color: var(--secondary); }
+#root .rbc-off-range-bg { background: var(--page); }
+#root :is(.rbc-show-more, .rbc-time-gutter, .rbc-overlay) { background: var(--surface); }
+#root .rbc-time-header-gutter { background: var(--surface); }
+
+@media (max-width: 58rem) {
+  #root .rbc-toolbar { flex-direction: column; }
+  #root .rbc-toolbar-label { order: -1; }
+  #root .rbc-toolbar button { padding-inline: clamp(.35rem, 2vw, .85rem); }
+  #root footer .container { flex-direction: column; }
+}
+
+@media (max-width: 48rem) {
+  #root .container > .flex:has(.group) { grid-template-columns: 1fr; }
+  #root .container:has(.group) { max-width: 31rem; }
+  #root .group > div > span { height: 9rem; }
+  #root .group > div > div { padding-top: 1.1rem; }
+  #root .group > div > div:last-child { padding-bottom: 1.2rem; }
+  #root nav + .container:has(.rbc-calendar) { width: calc(100% - 1rem); margin-block: 1rem; }
+  #root .rbc-calendar { font-size: .82rem; }
+  #root .rbc-time-header .rbc-header button { max-width: 4ch; font-size: .72rem; }
+  #root .rbc-time-gutter { font-size: .72rem; }
+  #root .rbc-toolbar button { font-size: .8rem; }
+  #root .rbc-date-cell { padding: .25rem; }
+}
+
+@media (width < 48rem) {
+  #root nav > div { min-height: 4rem; }
+  #root nav > div > ul { margin: 0; padding: 0; right: 3.5rem; position: absolute; }
+  #root nav > div > ul li { display: none; }
+  #root nav > ul { padding: .25rem var(--gutter) 1rem; }
+  #menu-toggle { display: block; }
+  #menu-toggle svg { width: 2.75rem; height: 2.75rem; padding: .55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #root *, #root *::before, #root *::after { transition: none; animation: none; }
+  #root .group:hover { transform: none; }
+}

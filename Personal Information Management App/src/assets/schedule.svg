@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200">
+  <defs>
+    <linearGradient id="top" x2="1" y2=".4">
+      <stop stop-color="#ffbe86"/><stop offset="1" stop-color="#ff7656"/>
+    </linearGradient>
+    <rect id="day" width="12" height="11" rx="3"/>
+  </defs>
+  <g fill="none" stroke="#fba575" stroke-width="2">
+    <ellipse cx="150" cy="103" rx="124" ry="39" transform="rotate(-21 150 103)" stroke-dasharray="5 6" opacity=".7"/>
+    <circle cx="56" cy="112" r="4"/><circle cx="229" cy="46" r="4"/>
+  </g>
+  <path fill="#ffad77" d="M59 41q1 13 13 14-12 1-13 14-2-13-14-14 12-1 14-14M247 87q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11"/>
+  <g transform="rotate(-8 148 105)">
+    <rect x="83" y="49" width="134" height="119" rx="15" fill="#ce5942"/>
+    <rect x="80" y="45" width="134" height="119" rx="15" fill="#ffc29d"/>
+    <rect x="79" y="40" width="134" height="119" rx="15" fill="#fffaf3"/>
+    <path fill="url(#top)" d="M79 78V55q0-15 15-15h104q15 0 15 15v23Z"/>
+    <path d="M105 33v21m41-21v21m41-21v21" stroke="#793d3e" stroke-linecap="round" stroke-width="12"/>
+    <path d="M104 31v20m41-20v20m41-20v20" stroke="#ffead6" stroke-linecap="round" stroke-width="8"/>
+    <g fill="#eacabb">
+      <use href="#day" x="96" y="91"/><use href="#day" x="118" y="91"/><use href="#day" x="140" y="91"/><use href="#day" x="162" y="91"/><use href="#day" x="184" y="91"/>
+      <use href="#day" x="96" y="112"/><use href="#day" x="140" y="112"/><use href="#day" x="162" y="112"/>
+      <use href="#day" x="96" y="133"/><use href="#day" x="118" y="133"/><use href="#day" x="140" y="133"/>
+    </g>
+    <circle cx="124" cy="117" r="10" fill="#ff8058"/>
+  </g>
+  <circle cx="197" cy="139" r="32" fill="#b7513d"/>
+  <circle cx="197" cy="135" r="31" fill="#ff9565" stroke="#ffe2cd" stroke-width="3"/>
+  <circle cx="197" cy="135" r="24" fill="#fffaf3"/>
+  <path d="M197 119v16l11 6" fill="none" stroke="#703932" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
