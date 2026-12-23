@@ -1,6 +1,5 @@
-# FinalProjectFrontend-DevInit
+# FinalProjectFrontend-DevInit // # Personal Information Management App
 
-# Personal Information Management App
 
 เว็บแอปสำหรับจัดการงาน จดโน้ต และวางแผนแต่ละวันบนปฏิทิน ใช้ได้ทั้งบนมือถือและคอมพิวเตอร์โดยไม่ต้องสมัครบัญชี เลือกธีมสว่างหรือมืดได้จากแถบเมนู
 
